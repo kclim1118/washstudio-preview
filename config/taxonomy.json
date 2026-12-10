@@ -1,0 +1,17 @@
+{
+  "categories": [
+    { "label": "Getting Started", "slug": "getting-started" },
+    { "label": "Investment & Numbers", "slug": "investment-numbers" },
+    { "label": "Site & Feasibility", "slug": "site-feasibility" },
+    { "label": "Equipment & Build", "slug": "equipment-build" },
+    { "label": "Operations & Growth", "slug": "operations-growth" },
+    { "label": "Franchise Path", "slug": "franchise-path" }
+  ],
+  "tags": [
+    { "label": "Planning", "slug": "planning" },
+    { "label": "Investment", "slug": "investment" },
+    { "label": "Setup", "slug": "setup" },
+    { "label": "Operations", "slug": "operations" },
+    { "label": "Business Path", "slug": "business-path" }
+  ]
+}
