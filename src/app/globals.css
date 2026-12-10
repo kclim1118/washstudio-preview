@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b233a;
+  --color-deep: #071626;
+  --color-cyan: #009bd6;
+  --color-cyan-deep: #0084b8;
+  --color-cyan-pale: #e8f6fd;
+  --color-yellow: #ffcc00;
+  --color-yellow-deep: #e6b800;
+  --color-cream: #fbfcfd;
+  --color-mist: #f1f5f9;
+  --color-ink: #0b233a;
+  --color-muted: #51637a;
+  --color-faint: #8ba0b5;
+  --color-line: rgba(11, 35, 58, 0.1);
+  --font-display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+::selection {
+  background: var(--color-cyan);
+  color: #fff;
+}
+
+input[type="range"] {
+  accent-color: var(--color-cyan);
+  background: transparent;
+  border: none;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  border: none;
+}
+input[type="range"]::-moz-range-track {
+  border: none;
+}
+
+/* Pill CTA press + rolling label */
+.btn-press {
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+}
+.btn-press:active:not(:focus-visible) {
+  transform: scale(0.97);
+}
+.btn-roll-text {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25em;
+  position: relative;
+  text-shadow: 0 1.25em currentColor;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+  vertical-align: top;
+}
+.btn-roll-word {
+  display: inline-block;
+  transform: translateY(0);
+  transition: transform 0.26s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--i, 0) * 0.02s);
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-roll:hover .btn-roll-word {
+    transform: translateY(-100%);
+  }
+}
+
+.card-lift {
+  transition: transform 250ms var(--ease-out), border-color 250ms ease, box-shadow 250ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 155, 214, 0.4);
+  }
+}
+
+.link-fade {
+  transition: color 160ms ease;
+}
+
+.foot-link {
+  transition: color 160ms ease;
+}
+.foot-link:hover {
+  color: #fff;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  animation: rise-in 1050ms var(--ease-out) both;
+}
+
+/* One stronger entrance at the top, followed by quieter section motion. */
+@keyframes hero-title-enter {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(28px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+.hero-title-enter {
+  animation: hero-title-enter 1500ms var(--ease-out) 120ms both;
+}
+.hero-card-enter {
+  animation: rise-in 1150ms var(--ease-out) both;
+  animation-delay: 420ms;
+}
+.hero-card-enter:nth-child(2) { animation-delay: 540ms; }
+.hero-card-enter:nth-child(3) { animation-delay: 660ms; }
+
+@keyframes detail-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.consultancy-detail {
+  animation: detail-enter 280ms var(--ease-out) both;
+}
+
+.equipment-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms var(--ease-out), opacity 220ms ease;
+}
+.equipment-panel > div { min-height: 0; }
+.equipment-panel-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.equipment-thumb {
+  animation: detail-enter 280ms var(--ease-out) both;
+}
+
+.case-image {
+  transition: transform 380ms var(--ease-out);
+}
+.case-download-icon {
+  transition: transform 240ms var(--ease-out);
+}
+@media (min-width: 1024px) and (min-height: 700px) {
+  .case-stack {
+    display: block;
+    padding-bottom: 6rem;
+  }
+  .case-stack-card {
+    position: sticky;
+    top: 6rem;
+    width: 64%;
+  }
+  .case-stack-card:nth-child(1) { z-index: 1; }
+  .case-stack-card:nth-child(2) { z-index: 2; margin-left: 12%; }
+  .case-stack-card:nth-child(3) { z-index: 3; margin-left: 24%; }
+  .case-stack-card:nth-child(4) { z-index: 4; margin-left: 36%; }
+  .case-stack-card:not(:first-child) { margin-top: clamp(5rem, 12vh, 7rem); }
+  .case-stack-card:focus-within { z-index: 5; }
+  .case-stack-card article {
+    background: #122e48;
+    box-shadow: 0 24px 60px rgba(2, 14, 29, 0.24);
+  }
+  .case-stack-card .case-content {
+    position: relative;
+    padding-block: 1.75rem;
+    padding-left: 20%;
+  }
+  .case-stack-card .case-content::before {
+    content: "";
+    position: absolute;
+    inset-block: 1.75rem;
+    left: 17%;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .case-stack-card .case-number {
+    position: absolute;
+    top: 1.75rem;
+    left: 1.75rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--color-yellow);
+  }
+  .case-stack-card .case-title { margin-top: 1rem; }
+  .case-stack-card .case-story { margin-top: 0.75rem; }
+  .case-stack-card .case-metric { padding-top: 1rem; }
+  .case-stack-card .case-download { margin-top: 1rem; padding-top: 0.875rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .case-image { transform: scale(1.025); }
+  a:hover .case-download-icon { transform: translateY(2px); }
+}
+
+/* Keyboard-driven changes remain immediate. */
+.consultancy-grid:has(button:focus-visible) .consultancy-detail,
+.equipment-item:has(button:focus-visible) .equipment-thumb {
+  animation: none;
+}
+.equipment-item:has(button:focus-visible) .equipment-panel {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .rise-in,
+  .hero-title-enter,
+  .hero-card-enter,
+  .consultancy-detail,
+  .equipment-thumb {
+    animation: none;
+  }
+  .btn-press,
+  .btn-roll-text,
+  .btn-roll-word,
+  .card-lift,
+  .equipment-panel,
+  .case-image,
+  .case-download-icon {
+    transition: opacity 0.15s ease;
+    transform: none !important;
+  }
+  .hero-title-enter { clip-path: none; }
+}
+
+/* Keystatic admin runs inside the site's root layout — hide the public chrome.
+   Leave html/body/main heights alone: Keystatic's own app shell is a fixed-height
+   flex layout with internal scroll regions, and overriding those heights stops
+   long forms from scrolling. Lenis is disabled for this route in SmoothScroll. */
+body:has([data-keystatic-root]) {
+  background: #fff;
+}
+body:has([data-keystatic-root]) [data-site-chrome] {
+  display: none !important;
+}
