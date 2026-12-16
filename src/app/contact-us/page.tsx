@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import Booking from "@/components/booking";
 import { Reveal } from "@/components/reveal";
+import { enquiryEmailHref } from "@/lib/enquiry-email";
 
 export const metadata: Metadata = {
   title: "Contact Wash Studio",
@@ -15,13 +16,8 @@ const team = [
   { name: "Patrick", number: "012-331 7977", internationalNumber: "60123317977" },
 ];
 
-const phoneChannels = [
-  { label: "Call", prefix: "tel:+" },
-  { label: "WhatsApp", prefix: "https://wa.me/" },
-];
-
-const cardClass = "flex min-h-[170px] min-w-0 flex-col justify-between gap-5 rounded-[20px] border border-[#d7e2ea] bg-[#f8fbfd] p-6 transition-colors";
-const cardLabelClass = "text-xs font-bold uppercase tracking-[0.11em] text-cyan-deep";
+const contactActionClass =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-deep";
 
 export default function ContactPage() {
   return (
@@ -40,35 +36,39 @@ export default function ContactPage() {
       <section className="bg-white py-20 sm:py-24">
         <Reveal className="mx-auto max-w-6xl px-5">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-deep">Other ways to reach us</p>
-          <h2 className="font-display mt-3 max-w-2xl text-balance text-[36px] font-medium leading-[1.06] text-navy sm:text-[48px]">Choose the channel that suits you.</h2>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {phoneChannels.map(({ label, prefix }) => (
-              <div key={label} className={`${cardClass} focus-within:border-cyan hover:border-cyan`}>
-                <h3 className={cardLabelClass}>{label}</h3>
-                <ul className="space-y-2 text-[16px] font-semibold leading-snug text-navy">
-                  {team.map(({ name, number, internationalNumber }) => (
-                    <li key={name}>
-                      <a
-                        href={`${prefix}${internationalNumber}`}
-                        aria-label={`${label} ${name} on ${number}`}
-                        className="flex min-h-9 items-center justify-between gap-2 rounded-sm hover:text-cyan-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
-                      >
-                        {number} ({name})
-                        <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+          <h2 className="font-display mt-3 max-w-2xl text-balance text-[36px] font-medium leading-[1.06] text-navy sm:text-[48px]">Get in touch with our team.</h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {team.map(({ name, number, internationalNumber }) => (
+              <div key={name} className="min-w-0 rounded-[20px] border border-[#d7e2ea] bg-[#f8fbfd] p-6 sm:p-8">
+                <h3 className="font-display text-[28px] font-medium leading-tight text-navy">{name}</h3>
+                <p className="mt-2 text-lg font-medium tabular-nums text-muted">{number}</p>
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                  <a
+                    href={`tel:+${internationalNumber}`}
+                    aria-label={`Call ${name} on ${number}`}
+                    className={`${contactActionClass} border-[#d7e2ea] bg-white text-navy hover:border-cyan`}
+                  >
+                    <Phone size={16} aria-hidden="true" />
+                    Call
+                  </a>
+                  <a
+                    href={`https://wa.me/${internationalNumber}`}
+                    aria-label={`WhatsApp ${name} on ${number}`}
+                    className={`${contactActionClass} border-transparent bg-navy text-white hover:bg-cyan-deep`}
+                  >
+                    <MessageCircle size={16} aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                </div>
               </div>
             ))}
-            <a href="mailto:enquiry@washstudiolaundry.com.my" className={`${cardClass} group hover:border-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan`}>
-              <span className={cardLabelClass}>Email</span>
-              <span className="flex min-w-0 items-end justify-between gap-3 font-display text-[22px] font-medium leading-tight text-navy">
-                <span className="min-w-0 [overflow-wrap:anywhere]">enquiry@washstudiolaundry.com.my</span>
-                <ArrowUpRight size={20} className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
-              </span>
-            </a>
           </div>
+          <p className="mt-7 flex flex-wrap gap-x-2 gap-y-1 text-sm text-muted">
+            <span>Email us at</span>
+            <a href={enquiryEmailHref} className="min-w-0 font-semibold text-cyan-deep underline-offset-4 [overflow-wrap:anywhere] hover:underline focus-visible:underline">
+              enquiry@washstudiolaundry.com.my
+            </a>
+          </p>
         </Reveal>
       </section>
     </>
