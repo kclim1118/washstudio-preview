@@ -2,6 +2,7 @@
 
 import type { SubmitEvent } from "react";
 import { ArrowRight } from "lucide-react";
+import { createEnquiryEmailDraft } from "@/lib/enquiry-email";
 
 const contactFields = [
   { name: "name", label: "Name", type: "text", autoComplete: "name", required: true },
@@ -33,13 +34,8 @@ function submitApplication(event: SubmitEvent<HTMLFormElement>) {
     return answer ? [`${label}: ${answer}`] : [];
   });
 
-  const query = new URLSearchParams({
-    phone: "60123317977",
-    text: ["Hello Wash Studio, I’m interested in becoming a laundry franchisee.", ...answers].join("\n"),
-    type: "phone_number",
-    app_absent: "0",
-  });
-  window.location.assign(`https://api.whatsapp.com/send/?${query}`);
+  const message = ["Hello Wash Studio, I’m interested in becoming a laundry franchisee.", ...answers].join("\n");
+  window.location.assign(createEnquiryEmailDraft("Laundry franchise application", message));
 }
 
 export function FranchiseSignupForm() {
@@ -87,7 +83,7 @@ export function FranchiseSignupForm() {
         <button type="submit" className="btn-press inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-yellow px-6 py-3 text-sm font-bold text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy">
           Submit <ArrowRight size={16} aria-hidden="true" />
         </button>
-        <p className="mt-3 text-center text-xs leading-relaxed text-muted">Your application details open in WhatsApp for you to review and send.</p>
+        <p className="mt-3 text-center text-xs leading-relaxed text-muted">Opens an email draft for you to review and send.</p>
       </div>
     </form>
   );
