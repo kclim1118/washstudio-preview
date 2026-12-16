@@ -97,7 +97,7 @@ export const DEFAULT_INPUTS: CalculatorInputs = {
   usersPercent: 30,
   competitors: 2,
   washPrices: { 16: 6, 22: 8, 28: 10 },
-  dryPrices: { 16: 5, 22: 6.5, 28: 8 },
+  dryPrices: { 16: 5, 22: 7, 28: 8 },
   utilitiesPercent: 25,
   detergentPercent: 5,
   rent: 4000,
