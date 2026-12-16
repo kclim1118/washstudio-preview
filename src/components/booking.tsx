@@ -5,6 +5,9 @@ import { Reveal } from "./reveal";
 import { createEnquiryEmailDraft } from "@/lib/enquiry-email";
 
 export default function Booking({ standalone = false }: { standalone?: boolean }) {
+  const callNumber = standalone ? "018-213 1136" : "012-331 7977";
+  const callHref = standalone ? "tel:+60182131136" : "tel:+60123317977";
+
   return (
     <section id="book" className="w-full scroll-mt-20 bg-[#eaf4f8] py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
@@ -99,7 +102,7 @@ export default function Booking({ standalone = false }: { standalone?: boolean }
                 Book My Free Business Consultation
                 <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
               </button>
-              <p className="text-center text-sm text-muted">Prefer to call? <a href="tel:+60123317977" className="font-semibold text-cyan-deep underline-offset-4 hover:underline focus-visible:underline">012-331 7977</a></p>
+              <p className="text-center text-sm text-muted">Prefer to call? <a href={callHref} className="font-semibold text-cyan-deep underline-offset-4 hover:underline focus-visible:underline">{callNumber}</a></p>
               <p className="text-center text-[11px] text-faint">Opens an email draft for you to review and send.</p>
             </form>
         </Reveal>
