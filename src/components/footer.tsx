@@ -2,9 +2,26 @@ import { Logo } from "./logo";
 import Link from "next/link";
 
 const cols = [
-  { h: "Explore", links: [["About Wash Studio", "/about"], ["Meet Deric Tan", "/principal-consultant"], ["Services", "/services/site-market-feasibility"], ["ROI calculator", "/calculator"], ["Case studies", "/case-studies"], ["Insights", "/insights"], ["Blog", "/blog"], ["Equipment & support", "/#equipment"]] },
-  { h: "Blog articles", links: [["Starting a coin laundry", "/insights/coin-operated-laundry-beginners-guide"], ["5 reasons to invest", "/insights/five-reasons-to-invest-in-coin-laundry"]] },
-  { h: "Contact us", links: [["Book a Consultation", "/contact"], ["WhatsApp our team", "https://wa.me/60123317977"], ["Email us", "mailto:enquiry@washstudiolaundry.com.my"], ["Official contact page", "https://www.washstudiolaundry.com.my/contact-us/"]] },
+  { h: "Explore", links: [["About Wash Studio", "/laundry-equipment-supplier"], ["Meet Deric Tan", "/principal-consultant"], ["Services", "/services/site-market-feasibility"], ["Laundry Setup Services", "/laundry-setup-services"], ["ROI calculator", "/calculator"], ["Case studies", "/case-studies"], ["Photo Gallery", "/photo-gallery"], ["Insights", "/insights"]] },
+  {
+    h: "Franchise",
+    links: [
+      ["Why Wash Studio® Laundry", "/laundry-franchise/wash-studio-laundry-different"],
+      ["Packages", "/packages"],
+      ["Why Invest in Laundry Business", "/laundry-franchise/why-invest-in-laundry-business"],
+      ["Steps to Own a Laundry Franchise", "/how-to-become-laundry-franchise-owner"],
+      ["Leasing & Finance", "/laundry-franchise/laundry-business-loan"],
+    ],
+  },
+  {
+    h: "Contact us",
+    links: [
+      ["Book a Consultation", "/contact-us"],
+      ["Franchise Sign-Up", "/laundry-franchise-sign-up"],
+      ["WhatsApp our team", "https://wa.me/60123317977"],
+      ["Email us", "mailto:enquiry@washstudiolaundry.com.my"],
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -58,7 +75,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-4 pt-6 text-xs sm:flex-row">
           <p>© 2026 Wash Studio Malaysia. All rights reserved.</p>
-          <Link href="/contact" className="foot-link">Contact us</Link>
+          <Link href="/contact-us" className="foot-link">Contact us</Link>
         </div>
       </div>
     </footer>

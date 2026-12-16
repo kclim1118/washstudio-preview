@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Reveal } from "./reveal";
 
 const layers = [
   {
     title: "Commercial washers & dryers",
+    href: "/equipment/commercial-washers-dryers",
+    linkLabel: "Explore washers & dryers",
     image: "/equipment/commercial-washers.jpg",
     cue: "The right capacity for the site",
     detail: "Machine choice follows demand, space, utilities and your investment plan.",
@@ -15,6 +18,8 @@ const layers = [
   },
   {
     title: "Payment & automation tech",
+    href: "/equipment/payment-automation",
+    linkLabel: "Explore payment & automation",
     image: "/equipment/payment-automation.jpg",
     cue: "Convenience for customers, visibility for operators",
     detail: "Payment affects both customer convenience and day-to-day control.",
@@ -22,6 +27,8 @@ const layers = [
   },
   {
     title: "Technical delivery",
+    href: "/equipment/technical-delivery",
+    linkLabel: "Explore technical delivery",
     image: "/equipment/technical-delivery.jpg",
     cue: "From site readiness to commissioning",
     detail: "Site requirements need checking before a final quotation.",
@@ -29,6 +36,8 @@ const layers = [
   },
   {
     title: "Maintenance & technical support",
+    href: "/equipment/maintenance-support",
+    linkLabel: "Explore maintenance & support",
     image: "/equipment/maintenance-support.jpg",
     cue: "Care after the doors open",
     detail: "Support terms should be clear before the doors open.",
@@ -76,11 +85,16 @@ export function Equipment() {
                     <ChevronDown size={19} className={`transition-transform duration-200 ${selected ? "rotate-180" : ""}`} aria-hidden="true" />
                   </span>
                 </button>
-                <div id={`equipment-detail-${index}`} aria-hidden={!selected} className={`equipment-panel ${selected ? "equipment-panel-open" : ""}`}>
+                <div id={`equipment-detail-${index}`} aria-hidden={!selected} inert={!selected} className={`equipment-panel ${selected ? "equipment-panel-open" : ""}`}>
                   <div className="overflow-hidden">
                     <div className="grid gap-7 px-6 pb-8 pt-1 sm:pl-[156px] sm:pr-9 md:grid-cols-[0.9fr_1.1fr] md:gap-8 md:pb-10">
                       <p className="max-w-md text-[16px] font-bold leading-relaxed text-white">{layer.detail}</p>
-                      <p className="max-w-xl text-[16px] leading-relaxed text-white/75">{layer.scope}</p>
+                      <div>
+                        <p className="max-w-xl text-[16px] leading-relaxed text-white/75">{layer.scope}</p>
+                        <Link href={layer.href} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md text-[15px] font-semibold text-yellow underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow">
+                          {layer.linkLabel} <ArrowRight size={18} aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>

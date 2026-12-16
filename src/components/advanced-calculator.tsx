@@ -1,15 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import {
   calculateEstimate,
   DEFAULT_INPUTS,
+  DETERGENT_PUMP_PRICE,
+  DETERGENT_PUMPS_PER_WASHER,
   formatRm,
   getMachineBrands,
   MACHINES,
   PROJECT_REGIONS,
+  YEAR_ONE_CLOUD_SERVICES,
   type CalculatorInputs,
   type PriceTier,
   type ProjectRegion,
@@ -33,7 +36,7 @@ function NumberField({
   max?: number;
   step?: number;
   suffix?: string;
-  help?: string;
+  help?: ReactNode;
 }) {
   return (
     <div>
@@ -47,6 +50,7 @@ function NumberField({
           max={max}
           step={step}
           value={value}
+          aria-describedby={help ? `${id}-help` : undefined}
           onChange={(event) => {
             const next = Number(event.target.value);
             onChange(Math.min(max ?? Infinity, Math.max(min, Number.isFinite(next) ? next : min)));
@@ -55,7 +59,7 @@ function NumberField({
         />
         {suffix && <span className="pr-4 text-xs font-semibold text-muted">{suffix}</span>}
       </div>
-      {help && <p className="mt-1.5 text-xs leading-relaxed text-muted">{help}</p>}
+      {help && <p id={`${id}-help`} className="mt-1.5 text-xs leading-relaxed text-muted">{help}</p>}
     </div>
   );
 }
@@ -96,8 +100,8 @@ export default function AdvancedCalculator() {
   const [step, setStep] = useState(0);
   const [maxStep, setMaxStep] = useState(0);
   const result = calculateEstimate(inputs);
-  const hasMachines = result.washerCount + result.dryerCount + inputs.tokenMachines > 0;
-  const investmentRevealed = hasMachines || maxStep >= REVEAL_STEP.investment;
+  const projectCostsRevealed = maxStep >= REVEAL_STEP.investment;
+  const investmentRevealed = result.equipmentCost > 0 || projectCostsRevealed;
   const revenueRevealed = maxStep >= REVEAL_STEP.revenue;
   const profitRevealed = maxStep >= REVEAL_STEP.profit;
   const yieldRevealed = maxStep >= REVEAL_STEP.yield;
@@ -188,11 +192,37 @@ export default function AdvancedCalculator() {
                     <h3 className="font-display text-[25px] font-medium text-navy">Equipment add-ons</h3>
                     <div className="mt-4 grid gap-5 sm:grid-cols-2">
                       <NumberField id="token-machines" label="Token machines" value={inputs.tokenMachines} onChange={(value) => update("tokenMachines", Math.floor(value))} max={20} />
-                      <div className="rounded-xl bg-cyan-pale p-4">
-                        <p className="text-sm font-semibold text-navy">Detergent pumps to discuss</p>
-                        <p className="font-mono mt-2 text-[26px] text-navy">{result.detergentPumps}</p>
-                        <p className="mt-1 text-xs leading-relaxed text-muted">Estimated at 3 per washer-capable machine. Pump pricing is not included until quoted.</p>
-                      </div>
+                      <fieldset className="min-w-0 rounded-xl bg-cyan-pale p-4" aria-describedby="detergent-pump-pricing">
+                        <legend className="sr-only">Detergent pumps</legend>
+                        <p className="text-sm font-semibold text-navy" aria-hidden="true">Detergent pumps</p>
+                        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
+                          {[false, true].map((include) => (
+                            <label key={String(include)} className="inline-flex cursor-pointer items-center gap-2 text-sm text-navy">
+                              <input
+                                type="radio"
+                                name="detergent-pumps"
+                                value={include ? "include" : "exclude"}
+                                checked={inputs.includeDetergentPumps === include}
+                                onChange={() => update("includeDetergentPumps", include)}
+                                className="size-4 shrink-0 accent-cyan-deep"
+                              />
+                              {include ? "Include pumps" : "Do not include"}
+                            </label>
+                          ))}
+                        </div>
+                        {inputs.includeDetergentPumps && (
+                          <div className="mt-4">
+                            <NumberField
+                              id="detergent-pump-quantity"
+                              label="Pump quantity"
+                              value={result.detergentPumps}
+                              onChange={(value) => update("detergentPumpQuantity", Math.floor(value))}
+                              help={`Suggested: ${result.suggestedDetergentPumps} (${DETERGENT_PUMPS_PER_WASHER} per washer-capable machine).`}
+                            />
+                          </div>
+                        )}
+                        <p id="detergent-pump-pricing" className="mt-3 text-xs leading-relaxed text-muted">{formatRm(DETERGENT_PUMP_PRICE)} per pump when included.</p>
+                      </fieldset>
                     </div>
                   </div>
                 </div>
@@ -232,7 +262,20 @@ export default function AdvancedCalculator() {
                           <p className="font-mono mt-2 text-[26px] text-navy">{result.activationPoints}</p>
                           <p className="mt-1 text-xs leading-relaxed text-muted">RM 400 each; stack machines use 2 points.</p>
                         </div>
-                        <NumberField id="cloud-months" label="Year 1 cloud services" value={inputs.cloudMonths} onChange={(value) => update("cloudMonths", Math.floor(value))} max={12} suffix="months" help="RM 150 per month, included in setup estimate." />
+                        <NumberField
+                          id="cloud-months"
+                          label="Year 1 cloud services"
+                          value={inputs.cloudMonths}
+                          onChange={(value) => update("cloudMonths", Math.floor(value))}
+                          max={YEAR_ONE_CLOUD_SERVICES.maxMonths}
+                          suffix="months"
+                          help={
+                            <>
+                              {formatRm(YEAR_ONE_CLOUD_SERVICES.monthlyRate)} per month, included in setup estimate.
+                              <span className="block">Collect annually</span>
+                            </>
+                          }
+                        />
                         <fieldset className="min-w-0 sm:col-span-2">
                           <legend className="text-sm font-semibold text-navy">ePayment installation <span className="font-normal text-muted">(optional)</span></legend>
                           <div className="mt-2 grid gap-2">
@@ -259,8 +302,14 @@ export default function AdvancedCalculator() {
                     )}
                   </div>
                   <dl className="mt-8 grid gap-3 rounded-[18px] bg-[#f4f8fb] p-5 sm:grid-cols-2">
-                    {[["Machine cost (RRP)", formatRm(result.machineRrp)], ["Project allowances", formatRm(result.projectAllowances)], ["Optional ePayment", formatRm(result.paymentCost)], ["Total investment", formatRm(result.investment)]].map(([label, value]) => (
-                      <div key={label} className="flex justify-between gap-3 text-sm"><dt className="text-muted">{label}</dt><dd className="font-mono font-semibold tabular-nums text-navy">{value}</dd></div>
+                    {([
+                      ["Machine cost (RRP)", result.machineRrp],
+                      ...(inputs.includeDetergentPumps ? [["Detergent pumps", result.detergentPumpCost] as const] : []),
+                      ["Project allowances", result.projectAllowances],
+                      ["Optional ePayment", result.paymentCost],
+                      ["Total investment", result.investment],
+                    ] satisfies ReadonlyArray<readonly [string, number]>).map(([label, value]) => (
+                      <div key={label} className="flex justify-between gap-3 text-sm"><dt className="text-muted">{label}</dt><dd className="font-mono font-semibold tabular-nums text-navy">{formatRm(value)}</dd></div>
                     ))}
                   </dl>
                 </div>
@@ -374,8 +423,8 @@ export default function AdvancedCalculator() {
               <dl className="mt-6">
                 <Metric
                   label="Total investment"
-                  value={investmentRevealed ? formatRm(maxStep >= REVEAL_STEP.investment ? result.investment : result.machineRrp) : formatRm(0)}
-                  note={maxStep >= REVEAL_STEP.investment ? "Equipment RRP + project allowances + optional ePayment" : "Equipment RRP only — site allowances are added on the next step"}
+                  value={formatRm(projectCostsRevealed ? result.investment : result.equipmentCost)}
+                  note={projectCostsRevealed ? "Equipment, project allowances and any selected ePayment costs." : "Equipment subtotal. Site allowances are added in the next step."}
                   locked={!investmentRevealed}
                 />
                 <Metric label="Monthly revenue" value={revenueRevealed ? formatRm(result.revenue) : formatRm(0)} locked={!revenueRevealed} />

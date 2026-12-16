@@ -262,7 +262,7 @@ export default function CaseStudyPage() {
                   Get a location feasibility check, a machine mix proposal and a service-level maintenance plan before committing to a tenancy.
                 </p>
                 <div className="mt-8 flex justify-center">
-                  <Link href="/contact" className="btn-press btn-roll group inline-flex items-center gap-1.5 rounded-lg bg-yellow px-5 py-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-navy">
+                  <Link href="/contact-us" className="btn-press btn-roll group inline-flex items-center gap-1.5 rounded-lg bg-yellow px-5 py-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-navy">
                     <span className="btn-roll-text">
                       <RollingText text="Book a Consultation" />
                     </span>

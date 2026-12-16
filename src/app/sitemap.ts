@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    ...["independent-setup", "franchise-opportunity", "site-feasibility"].map((path) => ({
+    ...["independent-setup", "laundry-franchise", "laundry-franchise/wash-studio-laundry-different", "laundry-franchise/why-invest-in-laundry-business", "how-to-become-laundry-franchise-owner", "laundry-franchise/laundry-business-loan", "packages", "site-feasibility"].map((path) => ({
       url: `https://washstudio.my/${path}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    ...["about", "principal-consultant", "case-studies", "case-studies/light-industrial", "insights", "blog", "contact"].map((path) => ({
+    ...["laundry-equipment-supplier", "laundry-setup-services", "principal-consultant", "case-studies", "case-studies/light-industrial", "photo-gallery", "insights", "blog", "contact-us", "laundry-franchise-sign-up"].map((path) => ({
       url: `https://washstudio.my/${path}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,

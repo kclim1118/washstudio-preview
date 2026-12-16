@@ -23,7 +23,7 @@ export function EquipmentPage({ content, selectedRange }: { content: EquipmentPa
             {content.description}
           </p>
           <p className="mt-7 max-w-lg border-l-2 border-cyan pl-4 font-display text-[19px] font-medium text-white/90 sm:text-[22px]">{content.principle}</p>
-          <Link href="/contact" className="btn-press mt-9 inline-flex items-center gap-3 rounded-full bg-yellow px-7 py-4 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-navy">
+          <Link href="/contact-us" className="btn-press mt-9 inline-flex items-center gap-3 rounded-full bg-yellow px-7 py-4 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-navy">
             Discuss your outlet <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </div>
@@ -59,7 +59,7 @@ export function EquipmentPage({ content, selectedRange }: { content: EquipmentPa
             <h2 className="font-display mt-4 text-balance text-[40px] font-medium leading-[1.03] tracking-[-0.03em] text-navy sm:text-[58px]">{content.question}</h2>
             <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">{content.nextStep}</p>
           </div>
-          <Link href="/contact" className="btn-press inline-flex shrink-0 items-center gap-3 rounded-full bg-yellow px-7 py-4 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-navy">
+          <Link href="/contact-us" className="btn-press inline-flex shrink-0 items-center gap-3 rounded-full bg-yellow px-7 py-4 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-navy">
             Book a Consultation <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </Reveal>

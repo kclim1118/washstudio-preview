@@ -10,7 +10,7 @@ const steps = [
   { n: "05", t: "Launch", d: "Opening strategy, Google Maps optimisation, remote monitoring, and servicing.", icon: Rocket },
 ];
 
-export function Process() {
+export function Process({ bookingHref = "#book" }: { bookingHref?: string }) {
   return (
     <section
       id="process"
@@ -55,7 +55,7 @@ export function Process() {
         </ol>
         <Reveal className="mt-14 text-center">
           <a
-            href="#book"
+            href={bookingHref}
             className="btn-press btn-roll inline-flex items-center gap-2 rounded-full bg-yellow px-7 py-4 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-navy"
           >
             <span className="btn-roll-text">

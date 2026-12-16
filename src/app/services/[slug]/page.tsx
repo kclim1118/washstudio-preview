@@ -42,7 +42,7 @@ export default async function ServicePage({ params }: Props) {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan">Services / 0{currentIndex + 1}</p>
           <h1 className="font-display mt-5 max-w-4xl text-balance text-[50px] font-medium leading-[1.01] sm:text-[76px]">{service.title}</h1>
           <p className="mt-7 max-w-2xl text-[19px] leading-relaxed text-white/75">{service.intro}</p>
-          <Link href="/contact" className="btn-press mt-9 inline-flex items-center gap-2 rounded-full bg-yellow px-6 py-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-navy">Book a Consultation <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/contact-us" className="btn-press mt-9 inline-flex items-center gap-2 rounded-full bg-yellow px-6 py-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-navy">Book a Consultation <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
 
