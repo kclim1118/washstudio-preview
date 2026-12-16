@@ -1,6 +1,4 @@
 import { Logo } from "./logo";
-import Link from "next/link";
-import { enquiryEmailHref } from "@/lib/enquiry-email";
 
 const cols = [
   { h: "Explore", links: [["About Wash Studio", "/laundry-equipment-supplier"], ["Meet Deric Tan", "/principal-consultant"], ["Services", "/services/site-market-feasibility"], ["Laundry Setup Services", "/laundry-setup-services"], ["ROI calculator", "/calculator"], ["Case studies", "/case-studies"], ["Photo Gallery", "/photo-gallery"], ["Insights", "/insights"]] },
@@ -17,7 +15,7 @@ const cols = [
     h: "Contact us",
     links: [
       ["Book a Consultation", "/contact-us"],
-      ["Contact us", enquiryEmailHref],
+      ["Email us", "/contact-us"],
     ],
   },
 ];
@@ -80,9 +78,8 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 pt-6 text-xs sm:flex-row">
+        <div className="mt-12 pt-6 text-center text-xs sm:text-left">
           <p>© 2026 Wash Studio Malaysia. All rights reserved.</p>
-          <Link href="/contact-us" className="foot-link">Contact us</Link>
         </div>
       </div>
     </footer>
