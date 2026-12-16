@@ -1,5 +1,6 @@
 import { Logo } from "./logo";
 import Link from "next/link";
+import { enquiryEmailHref } from "@/lib/enquiry-email";
 
 const cols = [
   { h: "Explore", links: [["About Wash Studio", "/laundry-equipment-supplier"], ["Meet Deric Tan", "/principal-consultant"], ["Services", "/services/site-market-feasibility"], ["Laundry Setup Services", "/laundry-setup-services"], ["ROI calculator", "/calculator"], ["Case studies", "/case-studies"], ["Photo Gallery", "/photo-gallery"], ["Insights", "/insights"]] },
@@ -7,7 +8,6 @@ const cols = [
     h: "Franchise",
     links: [
       ["Why Wash Studio® Laundry", "/laundry-franchise/wash-studio-laundry-different"],
-      ["Packages", "/packages"],
       ["Why Invest in Laundry Business", "/laundry-franchise/why-invest-in-laundry-business"],
       ["Steps to Own a Laundry Franchise", "/how-to-become-laundry-franchise-owner"],
       ["Leasing & Finance", "/laundry-franchise/laundry-business-loan"],
@@ -17,9 +17,7 @@ const cols = [
     h: "Contact us",
     links: [
       ["Book a Consultation", "/contact-us"],
-      ["Franchise Sign-Up", "/laundry-franchise-sign-up"],
-      ["WhatsApp our team", "https://wa.me/60123317977"],
-      ["Email us", "mailto:enquiry@washstudiolaundry.com.my"],
+      ["Contact us", enquiryEmailHref],
     ],
   },
 ];
@@ -69,6 +67,15 @@ export default function Footer() {
                     </li>
                   ))}
                 </ul>
+                {c.h === "Contact us" && (
+                  <div className="mt-5 text-[15px]">
+                    <p className="text-white/80">WhatsApp our team:</p>
+                    <ul className="mt-2 space-y-2.5">
+                      <li><a href="https://wa.me/60182131136" className="foot-link text-white/80">018-213 1136 (Deric)</a></li>
+                      <li><a href="https://wa.me/60123317977" className="foot-link text-white/80">012-331 7977 (Patrick)</a></li>
+                    </ul>
+                  </div>
+                )}
               </div>
             ))}
           </div>

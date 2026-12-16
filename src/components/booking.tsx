@@ -2,6 +2,7 @@
 
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Reveal } from "./reveal";
+import { createEnquiryEmailDraft } from "@/lib/enquiry-email";
 
 export default function Booking({ standalone = false }: { standalone?: boolean }) {
   return (
@@ -12,16 +13,16 @@ export default function Booking({ standalone = false }: { standalone?: boolean }
             {standalone ? "Strategy session" : "07 / Strategy session"}
           </p>
           <h2 className="font-display mt-4 text-balance text-[44px] font-medium leading-[1.02] tracking-[-0.03em] text-navy sm:text-[64px]">
-            Book a Free Consultation with Deric.
+            {standalone ? "Book a Free Consultation" : "Book a Free Consultation with Deric."}
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-muted">
             Tell us where you are in the process. We&apos;ll discuss your site, investment goals and the route that fits—independent setup or Wash Studio franchise.
           </p>
-          <p className="mt-4 text-xs text-faint">Your message opens in WhatsApp for you to review and send.</p>
         </Reveal>
 
         <Reveal delay={0.1} className="rounded-3xl border border-line bg-white p-6 text-navy shadow-[0_24px_64px_-48px_rgba(11,35,58,0.34)] sm:p-8">
             <form
+              method="post"
               className="space-y-4"
               onSubmit={(e) => {
                 e.preventDefault();
@@ -37,13 +38,7 @@ export default function Booking({ standalone = false }: { standalone?: boolean }
                   `Main question: ${value("question") || "Please help me identify the next steps."}`,
                   "Please share available times and the session arrangements.",
                 ].join("\n");
-                const params = new URLSearchParams({
-                  phone: "60123317977",
-                  text: message,
-                  type: "phone_number",
-                  app_absent: "0",
-                });
-                window.location.href = `https://api.whatsapp.com/send/?${params}`;
+                window.location.assign(createEnquiryEmailDraft("Business consultancy session request", message));
               }}
             >
               <div>
@@ -105,7 +100,7 @@ export default function Booking({ standalone = false }: { standalone?: boolean }
                 <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
               </button>
               <p className="text-center text-sm text-muted">Prefer to call? <a href="tel:+60123317977" className="font-semibold text-cyan-deep underline-offset-4 hover:underline focus-visible:underline">012-331 7977</a></p>
-              <p className="text-center text-[11px] text-faint">Opens WhatsApp. Your details are not sent until you confirm there.</p>
+              <p className="text-center text-[11px] text-faint">Opens an email draft for you to review and send.</p>
             </form>
         </Reveal>
       </div>
