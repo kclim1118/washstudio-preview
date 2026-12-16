@@ -340,8 +340,8 @@ export default function AdvancedCalculator() {
                       <div key={tier} className="rounded-[18px] border border-[#e0e9ef] p-5">
                         <h3 className="font-display text-[23px] font-medium text-navy">{tier} kg tier</h3>
                         <div className="mt-4 grid gap-4">
-                          <NumberField id={`wash-${tier}`} label="Wash price" value={inputs.washPrices[tier]} onChange={(value) => update("washPrices", { ...inputs.washPrices, [tier]: value })} max={100} step={0.5} suffix="RM" />
-                          <NumberField id={`dry-${tier}`} label="Dry price" value={inputs.dryPrices[tier]} onChange={(value) => update("dryPrices", { ...inputs.dryPrices, [tier]: value })} max={100} step={0.5} suffix="RM" />
+                          <NumberField id={`wash-${tier}`} label="Wash price" value={inputs.washPrices[tier]} onChange={(value) => update("washPrices", { ...inputs.washPrices, [tier]: Math.round(value) })} max={100} suffix="RM" />
+                          <NumberField id={`dry-${tier}`} label="Dry price" value={inputs.dryPrices[tier]} onChange={(value) => update("dryPrices", { ...inputs.dryPrices, [tier]: Math.round(value) })} max={100} suffix="RM" />
                         </div>
                       </div>
                     ))}
@@ -410,8 +410,15 @@ export default function AdvancedCalculator() {
 
               <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
                 <button type="button" onClick={() => goTo(Math.max(0, step - 1))} disabled={step === 0} className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-navy hover:bg-[#f4f8fb] disabled:cursor-not-allowed disabled:opacity-35"><ArrowLeft size={16} aria-hidden="true" /> Back</button>
-                <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => { setInputs(DEFAULT_INPUTS); setMaxStep(0); goTo(0); }} className="inline-flex items-center gap-1 rounded-full px-3 py-3 text-xs font-semibold text-muted hover:text-navy"><RotateCcw size={14} aria-hidden="true" /> Reset</button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => { setInputs(DEFAULT_INPUTS); setMaxStep(0); goTo(0); }}
+                    className="btn-press inline-flex min-h-11 items-center gap-2 rounded-full border border-cyan-deep bg-cyan-pale px-4 py-3 text-left text-sm font-semibold text-navy hover:bg-cyan/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-deep"
+                  >
+                    <RotateCcw size={16} className="shrink-0 text-cyan-deep" aria-hidden="true" />
+                    Reset &amp; return to step 1
+                  </button>
                   {step < STEPS.length - 1 && <button type="button" onClick={() => goTo(step + 1)} className="btn-press inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.05em] text-white">{step === 4 ? "See estimate" : "Next step"}<ArrowRight size={16} aria-hidden="true" /></button>}
                 </div>
               </div>
