@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 };
 
 const contactOptions = [
-  { label: "Call", value: "012-331 7977", href: "tel:+60123317977" },
   { label: "WhatsApp", value: "Message our team", href: "https://wa.me/60123317977" },
   { label: "Email", value: "enquiry@washstudiolaundry.com.my", href: "mailto:enquiry@washstudiolaundry.com.my" },
 ];
@@ -35,6 +34,23 @@ export default function ContactPage() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-deep">Other ways to reach us</p>
           <h2 className="font-display mt-3 max-w-2xl text-balance text-[36px] font-medium leading-[1.06] text-navy sm:text-[48px]">Choose the channel that suits you.</h2>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <div className="flex min-h-[170px] min-w-0 flex-col justify-between gap-5 rounded-[20px] border border-[#d7e2ea] bg-[#f8fbfd] p-6">
+              <h3 className="text-xs font-bold uppercase tracking-[0.11em] text-cyan-deep">Call</h3>
+              <ul className="space-y-2 text-[16px] font-semibold leading-snug text-navy">
+                <li>
+                  <a href="https://wa.me/60182131136" className="flex items-center justify-between gap-2 rounded-sm hover:text-cyan-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan">
+                    018-213 1136 (Deric)
+                    <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/60123317977" className="flex items-center justify-between gap-2 rounded-sm hover:text-cyan-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan">
+                    012-331 7977 (Patrick)
+                    <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </div>
             {contactOptions.map((option) => (
               <a key={option.label} href={option.href} className="group flex min-h-[170px] min-w-0 flex-col justify-between rounded-[20px] border border-[#d7e2ea] bg-[#f8fbfd] p-6 transition-colors hover:border-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan">
                 <span className="text-xs font-bold uppercase tracking-[0.11em] text-cyan-deep">{option.label}</span>
