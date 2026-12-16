@@ -64,16 +64,19 @@ function DecisionDetail({ decision, mobile = false }: { decision: Decision; mobi
   );
 }
 
-export function Consultancy() {
+export function Consultancy({ eyebrow }: { eyebrow?: string }) {
   const [active, setActive] = useState(0);
 
   return (
     <section id="consultancy" className="scroll-mt-20 bg-[#f8fbfd] py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal variant="fade" className="grid items-end gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-          <h2 className="font-display max-w-2xl text-balance text-[44px] font-medium leading-[1.02] text-navy sm:text-[64px]">
-            Make the right decisions first.
-          </h2>
+          <hgroup>
+            {eyebrow && <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-cyan-deep">{eyebrow}</p>}
+            <h2 className="font-display max-w-2xl text-balance text-[44px] font-medium leading-[1.02] text-navy sm:text-[64px]">
+              Make the right decisions first.
+            </h2>
+          </hgroup>
           <p className="max-w-xl text-[17px] leading-relaxed text-muted">
             Consultancy connects the location, investment, customer experience and delivery before a machine quotation becomes a business plan.
           </p>

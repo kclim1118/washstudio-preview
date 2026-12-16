@@ -15,7 +15,7 @@ const routes = [
     title: "Open a Wash Studio franchise.",
     body: "Prefer an established identity and a more defined starting point? Explore the Wash Studio package, initial investment, equipment mix and operating support with our team.",
     note: "Franchise opportunity",
-    href: "/franchise-opportunity",
+    href: "/laundry-franchise",
     light: true,
   },
 ];

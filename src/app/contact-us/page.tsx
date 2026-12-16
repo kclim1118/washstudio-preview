@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Booking from "@/components/booking";
+import { Reveal } from "@/components/reveal";
 
 export const metadata: Metadata = {
   title: "Contact Wash Studio",
   description:
     "Request an initial business consultancy session with Wash Studio, or contact the team by phone, WhatsApp or email.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact-us" },
 };
 
 const contactOptions = [
@@ -21,16 +22,16 @@ export default function ContactPage() {
       <section className="relative overflow-hidden bg-deep px-5 pb-20 pt-40 text-white sm:pb-24 sm:pt-48">
         <div aria-hidden="true" className="absolute inset-0 opacity-15" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px)", backgroundSize: "72px 72px" }} />
         <div className="relative mx-auto max-w-7xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan">Contact Wash Studio</p>
-          <h1 className="font-display mt-5 max-w-4xl text-balance text-[48px] font-medium leading-[1.02] tracking-[-0.03em] sm:text-[76px]">Start with a conversation.</h1>
-          <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-white/70">Whether you have a location in mind or are still comparing the options, tell us what you’re planning. We’ll discuss the questions that matter for your next move.</p>
+          <p className="rise-in text-xs font-bold uppercase tracking-[0.16em] text-cyan">Contact Wash Studio</p>
+          <h1 className="hero-title-enter font-display mt-5 max-w-4xl text-balance text-[48px] font-medium leading-[1.02] tracking-[-0.03em] sm:text-[76px]">Start with a conversation.</h1>
+          <p className="rise-in mt-6 max-w-2xl text-[17px] leading-relaxed text-white/70" style={{ animationDelay: "160ms" }}>Whether you have a location in mind or are still comparing the options, tell us what you’re planning. We’ll discuss the questions that matter for your next move.</p>
         </div>
       </section>
 
       <Booking standalone />
 
       <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5">
+        <Reveal className="mx-auto max-w-6xl px-5">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-deep">Other ways to reach us</p>
           <h2 className="font-display mt-3 max-w-2xl text-balance text-[36px] font-medium leading-[1.06] text-navy sm:text-[48px]">Choose the channel that suits you.</h2>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -43,7 +44,7 @@ export default function ContactPage() {
               </a>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

@@ -128,7 +128,7 @@ export default async function ArticlePage({ params }: Props) {
                 </ul>
               </div>
             )}
-            <Link href="/contact" className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-cyan-deep hover:text-navy">Book a consultation <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/contact-us" className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-cyan-deep hover:text-navy">Book a consultation <ArrowRight size={16} aria-hidden="true" /></Link>
           </aside>
         </div>
       </section>

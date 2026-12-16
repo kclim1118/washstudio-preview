@@ -16,11 +16,11 @@ const links: {
 }[] = [
   {
     label: "About",
-    href: "/about",
+    href: "/laundry-equipment-supplier",
     children: [
       {
         label: "About Wash Studio",
-        href: "/about",
+        href: "/laundry-equipment-supplier",
         desc: "The company, the brands and the support behind every outlet.",
         img: "/hero.jpg",
       },
@@ -75,14 +75,13 @@ const links: {
       },
       {
         label: "Wash Studio franchise opportunity",
-        href: "/franchise-opportunity",
+        href: "/laundry-franchise",
         desc: "Explore the branded outlet path and its scope.",
         img: "/case-studies/sibu.jpg",
       },
     ],
   },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "Insights", href: "/insights" },
   { label: "Blog", href: "/blog" },
 ];
 
@@ -345,7 +344,7 @@ export default function Header() {
           </nav>
           <div className="hidden items-center gap-2 xl:flex">
             <Link
-              href="/contact"
+              href="/contact-us"
               className="btn-press btn-roll inline-flex items-center gap-1.5 rounded-lg bg-yellow px-5 py-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-navy"
             >
               <span className="btn-roll-text">
@@ -421,7 +420,7 @@ export default function Header() {
                 )
               )}
               <Link
-                href="/contact"
+                href="/contact-us"
                 onClick={() => setOpen(false)}
                 className="btn-press mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-yellow px-5 py-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.08em] text-navy"
               >

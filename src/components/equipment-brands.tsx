@@ -2,41 +2,35 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import {
+  ArrowLeftRight,
+  ChevronDown,
+  Cylinder,
+  Droplet,
+  Hand,
+  Layers,
+  ShieldCheck,
+  Thermometer,
+  Wind,
+  Zap,
+} from "lucide-react";
+import { equipmentRanges, sharedEquipmentFeatures } from "@/lib/equipment-catalogue";
 
-const ranges = [
-  {
-    id: "electrolux",
-    name: "Electrolux Professional",
-    logo: "/equipment/electrolux-professional-logo.png",
-    logoClass: "h-[76px] w-[88px]",
-    intro: "Professional washers and dryers in the Line 6000 and myPRO XL ranges. Compare drum capacity, extraction, heating and drying features against your site and customer demand.",
-    source: "https://www.washstudiolaundry.com.my/electrolux-equipments/",
-    models: [
-      { type: "Washer · Line 6000", name: "WN6-28", image: "/equipment/models/electrolux-wn6-28.png", detail: "A 250-litre drum with built-in heating and high-extraction features for larger wash loads." },
-      { type: "Washer · Line 6000", name: "WN6-14", image: "/equipment/models/electrolux-wn6-14.png", detail: "A three-phase washer with built-in heating and 130 G-force extraction." },
-      { type: "Washer · myPRO XL", name: "myPRO XL", image: "/equipment/models/electrolux-mypro-xl.png", detail: "A 300 G-force washer with adjustable wash programmes and a real-time clock for promotional pricing." },
-      { type: "Dryer · Line 6000", name: "TD6-17S", image: "/equipment/models/electrolux-td6-17s.png", detail: "A 17 kg dryer with a 300-litre drum and two-way rotation for bulky items." },
-    ],
-  },
-  {
-    id: "simpleclean",
-    name: "SimpleClean",
-    logo: "/equipment/simpleclean-logo.png",
-    logoClass: "h-[68px] w-[178px]",
-    intro: "A stack washer–dryer and dedicated 16 kg washer and dryer options. Consider the space-saving format, utility choices and customer controls for the proposed outlet.",
-    source: "https://www.washstudiolaundry.com.my/simpleclean-equiments/",
-    models: [
-      { type: "Stack washer–dryer · 16 kg", name: "EC/16HWDD", image: "/equipment/models/simpleclean-ec-16hwdd.jpg", detail: "A stacked format with UV-enabled washing; electric options are described for sites such as condominiums." },
-      { type: "Stack tumble dryer · 16 kg", name: "EC/16DD", image: "/equipment/models/simpleclean-ec-16dd.jpg", detail: "A stainless-steel, touchscreen dryer with gas and electric options and reverse rotation." },
-      { type: "Hard-mount washer extractor · 16 kg", name: "EC/16HW", image: "/equipment/models/simpleclean-ec-16hw.jpg", detail: "A fast-spin washer extractor with UV washing and electric options described in the range." },
-    ],
-  },
-] as const;
+const featureIcons = {
+  power: Zap,
+  temperature: Thermometer,
+  capacity: Cylinder,
+  moisture: Droplet,
+  airflow: Wind,
+  rotation: ArrowLeftRight,
+  construction: Layers,
+  touchscreen: Hand,
+  hygiene: ShieldCheck,
+};
 
 export function EquipmentBrands({ initialRange = "electrolux" }: { initialRange?: "electrolux" | "simpleclean" }) {
-  const [active, setActive] = useState<(typeof ranges)[number]["id"]>(initialRange);
-  const range = ranges.find((item) => item.id === active) ?? ranges[0];
+  const [active, setActive] = useState<(typeof equipmentRanges)[number]["id"]>(initialRange);
+  const range = equipmentRanges.find((item) => item.id === active) ?? equipmentRanges[0];
 
   return (
     <section id="equipment-ranges" className="scroll-mt-24 bg-[#eaf4f8] py-20 sm:py-28">
@@ -50,7 +44,7 @@ export function EquipmentBrands({ initialRange = "electrolux" }: { initialRange?
         </div>
 
         <div className="mt-12 grid gap-3 sm:grid-cols-2" aria-label="Choose an equipment range">
-          {ranges.map((item) => (
+          {equipmentRanges.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -72,18 +66,38 @@ export function EquipmentBrands({ initialRange = "electrolux" }: { initialRange?
         </div>
 
         <div key={range.id} className="mt-4 rounded-[24px] border border-[#d8e7ee] bg-white p-5 sm:p-8 lg:p-10">
-          <div className="flex flex-col gap-6 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-cyan-deep">{range.models.length} models to explore</p>
-              <h3 className="font-display mt-3 text-[34px] font-medium leading-[1.04] text-navy sm:text-[44px]">{range.name}</h3>
-              <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted">{range.intro}</p>
-            </div>
-            <a href={range.source} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 text-[14px] font-semibold text-cyan-deep hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan">
-              View original catalogue <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
+          <div className="border-b border-line pb-7">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-cyan-deep">{range.models.length} models to explore</p>
+            <h3 className="font-display mt-3 text-[34px] font-medium leading-[1.04] text-navy sm:text-[44px]">{range.name}</h3>
+            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted">{range.intro}</p>
           </div>
 
-          <div className="mt-2">
+          <div className="mt-6 grid gap-4 lg:grid-cols-2">
+            {range.features.map((group) => (
+              <div key={group.title} className="rounded-[20px] bg-[#f3f8fb] p-5 sm:p-6">
+                <h4 className="font-display text-[25px] font-medium leading-tight text-navy">{group.title}</h4>
+                {"intro" in group && <p className="mt-3 text-[15px] leading-relaxed text-muted">{group.intro}</p>}
+                <ul role="list" className="mt-5 space-y-4">
+                  {group.points.map(({ icon, title, description }) => {
+                    const Icon = featureIcons[icon];
+                    return (
+                      <li key={title} className="flex items-start gap-3">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-cyan-pale text-cyan-deep">
+                          <Icon size={18} aria-hidden="true" />
+                        </span>
+                        <p className="pt-0.5 text-[15px] leading-relaxed text-muted">
+                          <strong className="font-semibold text-navy">{title}:</strong> {description}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <h4 className="font-display border-b border-line pb-4 text-[25px] font-medium leading-tight text-navy">Machine models</h4>
             {range.models.map((model) => (
               <details key={model.name} className="group border-b border-line">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 focus-visible:outline-2 focus-visible:outline-cyan [&::-webkit-details-marker]:hidden sm:py-6">
@@ -105,13 +119,39 @@ export function EquipmentBrands({ initialRange = "electrolux" }: { initialRange?
                       className="object-contain p-3"
                     />
                   </div>
-                  <p className="max-w-xl text-[16px] leading-relaxed text-muted">{model.detail}</p>
+                  <div className="max-w-2xl space-y-3 text-[16px] leading-relaxed text-muted">
+                    {"intro" in model && <p>{model.intro}</p>}
+                    <ul className="list-disc space-y-2 pl-5 marker:text-cyan-deep">
+                      {model.points.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                  </div>
                 </div>
               </details>
             ))}
           </div>
           <p className="mt-6 text-sm leading-relaxed text-muted">Models and specifications shown for reference; availability, site compatibility and the final quotation should be confirmed with the Wash Studio team.</p>
         </div>
+
+        <section className="mt-12 rounded-[24px] border border-[#d8e7ee] bg-white p-5 sm:mt-16 sm:p-8 lg:p-10" aria-labelledby="shared-equipment-heading">
+          <h3 id="shared-equipment-heading" className="font-display mb-5 text-[30px] font-medium leading-tight text-navy sm:text-[40px]">
+            Supplies &amp; supporting equipment
+          </h3>
+          {sharedEquipmentFeatures.map((group) => (
+            <details key={group.title} className="group border-t border-line">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-cyan [&::-webkit-details-marker]:hidden">
+                <span className="font-display text-[21px] font-medium leading-tight text-navy sm:text-[25px]">{group.title}</span>
+                <ChevronDown size={18} className="shrink-0 text-cyan-deep transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className="max-w-3xl space-y-3 pb-5 text-[16px] leading-relaxed text-muted">
+                {group.intro && <p>{group.intro}</p>}
+                <ul className="list-disc space-y-2 pl-5 marker:text-cyan-deep">
+                  {group.points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+                {group.note && <p className="text-sm">{group.note}</p>}
+              </div>
+            </details>
+          ))}
+        </section>
       </div>
     </section>
   );

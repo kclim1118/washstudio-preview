@@ -7,13 +7,18 @@ import { Reveal } from "@/components/reveal";
 export const metadata: Metadata = {
   title: "About Wash Studio",
   description: "Learn about Wash Studio, the laundry brand of Duo Art Resources Sdn Bhd, and its end-to-end approach to laundromat setup, equipment and support.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/laundry-equipment-supplier" },
 };
 
 const capabilities = [
   { number: "01", title: "Plan the business", text: "Connect the proposed site, local demand, investment budget and customer offer before specifying equipment." },
   { number: "02", title: "Build the outlet", text: "Bring layout, commercial laundry equipment, payment systems and technical delivery into one practical scope." },
   { number: "03", title: "Support what opens", text: "Discuss operating needs and after-sales arrangements as part of the project, not as an afterthought." },
+];
+
+const partnerVideos = [
+  { id: "W8enfo_AHpA", title: "SimpleClean introduction" },
+  { id: "JCmGNSoYL-Y", title: "Electrolux Professional factory tour" },
 ];
 
 export default function AboutWashStudioPage() {
@@ -26,19 +31,28 @@ export default function AboutWashStudioPage() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan">About Wash Studio</p>
           <h1 className="font-display mt-5 max-w-4xl text-balance text-[50px] font-medium leading-[1.01] sm:text-[78px]">More Than Machines: A Complete Outlet Plan.</h1>
           <p className="mt-7 max-w-2xl text-[18px] leading-relaxed text-white/75">Wash Studio is the laundromat brand of Duo Art Resources Sdn Bhd. We bring together business planning, commercial laundry equipment, technical delivery and ongoing support for people opening or developing an outlet in Malaysia.</p>
-          <Link href="/contact" className="btn-press mt-9 inline-flex items-center gap-2 rounded-full bg-yellow px-6 py-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-navy">Book a Consultation <ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/contact-us" className="btn-press mt-9 inline-flex items-center gap-2 rounded-full bg-yellow px-6 py-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-navy">Book a Consultation <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
 
       <section className="bg-white py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5">
           <Reveal className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-deep">Who we are</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-deep">Franchise Holder of Wash Studio®</p>
             <div>
               <h2 className="font-display max-w-3xl text-balance text-[42px] font-medium leading-[1.04] text-navy sm:text-[62px]">One team from first question to an operating laundromat.</h2>
-              <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-muted">Duo Art Resources is the franchise holder of Wash Studio and supplies Electrolux Professional and SimpleClean commercial laundry equipment. Its work covers technical design, financial planning and operating strategy for self-service laundry outlets.</p>
-              <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-muted">Our role is to help make the commercial and practical decisions visible: what a site can support, which setup fits the plan, and what needs to happen before and after opening.</p>
-              <a href="https://www.washstudiolaundry.com.my/laundry-equipment-supplier/" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-deep hover:text-navy">Read the company profile <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <div className="mt-6 max-w-2xl space-y-4 text-[17px] leading-relaxed text-muted">
+                <p>
+                  At Duo Art Resources Sdn Bhd, we are proud to be the authorized distributor of <strong>Electrolux Professional</strong>, a global leader in sustainable and flexible laundry solutions; and <strong>SimpleClean</strong>, the innovative brand by <strong>Suzhou Simple Clean Co., Ltd</strong> renowned for its cutting-edge commercial laundry equipment, leveraging IoT, big data, and cloud computing to deliver tailored solutions for laundromats, healthcare facilities, and beyond.
+                </p>
+                <p>
+                  We are also the franchise holder of <strong>Wash Studio®</strong>, a recognized and proven business model that has earned the prestigious Franchise License from the Ministry of Domestic Trade, Co-operatives &amp; Consumerism of Malaysia.
+                </p>
+                <p>
+                  At Duo Art Resources, we provide comprehensive, end-to-end solutions for self-service laundry setups. From initial concept to full execution. Our team delivers expert guidance in technical design, financial planning, and operational strategy. Whether you’re starting a new venture or expanding an existing business, we are committed to helping you build a successful and sustainable laundry operation.
+                </p>
+                <p>Partner with us to experience excellence and innovation in the commercial laundry industry.</p>
+              </div>
             </div>
           </Reveal>
           <div className="mt-16 grid gap-4 md:grid-cols-3">
@@ -85,6 +99,23 @@ export default function AboutWashStudioPage() {
               </div>
             </Reveal>
           </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {partnerVideos.map(({ id, title }) => (
+              <figure key={id} className="min-w-0">
+                <figcaption className="mb-3 text-sm font-semibold text-navy">{title}</figcaption>
+                <iframe
+                  src={`https://www.youtube.com/embed/${id}`}
+                  title={title}
+                  loading="lazy"
+                  allow="encrypted-media; picture-in-picture"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="block aspect-video w-full rounded-[18px] bg-deep"
+                />
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -97,7 +128,7 @@ export default function AboutWashStudioPage() {
           <div className="grid gap-3">
             <Link href="/principal-consultant" className="group flex items-center justify-between rounded-[18px] bg-white px-6 py-5 font-display text-[22px] text-navy hover:text-cyan-deep">Meet Deric Tan <ArrowUpRight size={21} aria-hidden="true" /></Link>
             <Link href="/independent-setup" className="group flex items-center justify-between rounded-[18px] bg-white px-6 py-5 font-display text-[22px] text-navy hover:text-cyan-deep">Independent setup <ArrowUpRight size={21} aria-hidden="true" /></Link>
-            <Link href="/franchise-opportunity" className="group flex items-center justify-between rounded-[18px] bg-white px-6 py-5 font-display text-[22px] text-navy hover:text-cyan-deep">Wash Studio franchise <ArrowUpRight size={21} aria-hidden="true" /></Link>
+            <Link href="/laundry-franchise" className="group flex items-center justify-between rounded-[18px] bg-white px-6 py-5 font-display text-[22px] text-navy hover:text-cyan-deep">Wash Studio franchise <ArrowUpRight size={21} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

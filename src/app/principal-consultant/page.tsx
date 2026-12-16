@@ -47,7 +47,7 @@ export default function AboutPage() {
               Deric Tan is the co-founder and principal consultant of Wash Studio. His work connects site assessment, customer demand, equipment decisions and technical delivery, so every recommendation is grounded in a clear business case.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
-              <Link href="/contact" className="btn-press inline-flex items-center gap-2 rounded-full bg-yellow px-6 py-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-navy">
+              <Link href="/contact-us" className="btn-press inline-flex items-center gap-2 rounded-full bg-yellow px-6 py-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-navy">
                 Book a Consultation <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link href="/advisory" className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan">
@@ -97,7 +97,7 @@ export default function AboutPage() {
             <h2 className="font-display mt-4 text-balance text-[40px] font-medium leading-[1.04] tracking-[-0.03em] text-navy sm:text-[58px]">Make the important decisions visible.</h2>
             <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted">We help investors compare an independent setup with the Wash Studio franchise, understand investment assumptions and plan what happens after installation.</p>
           </div>
-          <Link href="/contact" className="btn-press inline-flex shrink-0 items-center gap-2 rounded-full bg-navy px-7 py-4 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-white">
+          <Link href="/contact-us" className="btn-press inline-flex shrink-0 items-center gap-2 rounded-full bg-navy px-7 py-4 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-white">
             Speak with our team <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </Reveal>

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -32,7 +33,17 @@ const CARD_THEMES = [
   "bg-white text-navy",
 ] as const;
 
-export function InvestmentPage({ content }: { content: InvestmentPageContent }) {
+export function InvestmentPage({
+  content,
+  slowHero = false,
+  beforeProcess,
+  beforeClosing,
+}: {
+  content: InvestmentPageContent;
+  slowHero?: boolean;
+  beforeProcess?: ReactNode;
+  beforeClosing?: ReactNode;
+}) {
   return (
     <>
       <section className="relative overflow-hidden bg-deep">
@@ -53,10 +64,10 @@ export function InvestmentPage({ content }: { content: InvestmentPageContent }) 
           <p className="rise-in text-xs font-bold uppercase tracking-[0.16em] text-white">
             {content.eyebrow}
           </p>
-          <h1 className="rise-in font-display mt-4 max-w-5xl text-balance text-[48px] font-medium leading-[1.02] tracking-[-0.03em] text-white sm:text-[76px]">
+          <h1 className={`${slowHero ? "hero-title-enter" : "rise-in"} font-display mt-4 max-w-5xl text-balance text-[48px] font-medium leading-[1.02] tracking-[-0.03em] text-white sm:text-[76px]`}>
             {content.title}
           </h1>
-          <p className="rise-in font-display mt-6 max-w-xl text-[17px] font-medium leading-relaxed text-white/80" style={{ animationDelay: "80ms" }}>
+          <p className="rise-in font-display mt-6 max-w-xl text-[17px] font-medium leading-relaxed text-white/80" style={{ animationDelay: slowHero ? "160ms" : "80ms" }}>
             {content.intro}
           </p>
 
@@ -98,6 +109,8 @@ export function InvestmentPage({ content }: { content: InvestmentPageContent }) 
           </div>
         </div>
       </section>
+
+      {beforeProcess}
 
       <section className="bg-white py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5">
@@ -142,6 +155,8 @@ export function InvestmentPage({ content }: { content: InvestmentPageContent }) 
           </div>
         </div>
       </section>
+
+      {beforeClosing}
 
       <section className="bg-[#eaf4f8] py-20 sm:py-24">
         <Reveal className="mx-auto flex max-w-7xl flex-col items-start gap-8 px-5 lg:flex-row lg:items-end lg:justify-between">
