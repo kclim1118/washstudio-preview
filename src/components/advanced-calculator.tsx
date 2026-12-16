@@ -346,7 +346,6 @@ export default function AdvancedCalculator() {
                       </div>
                     ))}
                   </div>
-                  <p className="mt-5 text-sm leading-relaxed text-muted">Reference capacities map to the nearest pricing tier. A 24–25 kg machine uses the 22 kg or 28 kg tier, as in the source model.</p>
                 </div>
               )}
 
